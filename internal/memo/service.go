@@ -3,9 +3,7 @@ package memo
 import (
 	"context"
 	"errors"
-	"strings"
 	"time"
-	"unicode/utf8"
 )
 
 type Service struct {
@@ -19,17 +17,10 @@ func NewService(repository Repository) *Service {
 }
 
 // add　memoを追加するメソッド
-// textに空文字が含まれる場合はエラーを返す
 func (s *Service) Add(ctx context.Context, title string, text string) error {
-	text = strings.TrimSpace(text)
+	//text = strings.TrimSpace(text)
 	if title == "" {
 		return errors.New("memo title is required")
-	}
-
-	text_cnt := utf8.RuneCountInString(text)
-
-	if text_cnt >= 140 {
-		return errors.New("memo text is too long. 140 characters max")
 	}
 
 	memo := Memo{

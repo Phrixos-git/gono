@@ -22,6 +22,7 @@ func NewRootCmd(service *memo.Service) *cobra.Command {
 		newListCmd(service),
 		newShowCmd(service),
 		newDelCmd(service),
+		newVerCmd(),
 	)
 
 	return rootCmd
