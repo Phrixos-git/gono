@@ -86,7 +86,7 @@ func (r *SQLiteRepository) List(ctx context.Context) ([]memo.Memo, error) {
 	const query = `
 		SELECT id, Title, content, created_at, updated_at
 		FROM memos
-		ORDER BY created_at DESC, id DESC;
+		ORDER BY created_at ASC, id ASC;
 	`
 
 	rows, err := r.db.QueryContext(ctx, query)

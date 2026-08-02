@@ -17,7 +17,10 @@ func newShowCmd(service *memo.Service) *cobra.Command {
 				return err
 			}
 
-			cmd.Println(memo.Title, "\n", memo.Content)
+			cmd.Println("memo Title: ", memo.Title)
+			cmd.Println("memo UpdatedAt: ", memo.UpdatedAt)
+			cmd.Println("--------------------------------------------------------------------------------")
+			cmd.Println(memo.Content)
 			return nil
 		},
 	}
