@@ -9,19 +9,21 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var rootCmd = &cobra.Command{
+	Use:          "gono",
+	Short:        "CLI memo tool",
+	SilenceUsage: true,
+}
+
 // rootCmd represents the base command when called without any subcommands
 func NewRootCmd(service *memo.Service) *cobra.Command {
-	rootCmd := &cobra.Command{
-		Use:          "gono",
-		Short:        "CLI memo tool",
-		SilenceUsage: true,
-	}
 
 	rootCmd.AddCommand(
 		newAddCmd(service),
 		newListCmd(service),
 		newShowCmd(service),
 		newDelCmd(service),
+		newVerCmd(),
 	)
 
 	return rootCmd
@@ -37,4 +39,5 @@ func init() {
 	// Cobra also supports local flags, which will only run
 	// when this action is called directly.
 	//rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
+	rootCmd.CompletionOptions.DisableDefaultCmd = true
 }
