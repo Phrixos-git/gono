@@ -7,7 +7,7 @@ TARGET="$BIN_DIR/gono"
 DATA_DIR="${DATA_DIR:-$HOME/.local/share/gono}"
 DB_PATH="${DB_PATH:-$DATA_DIR/gono.db}"
 
-BACKUP_DIR="${BACKUP_DIR:-$HOME/gono-backups}"
+BACKUP_DIR="${BACKUP_DIR:-$DATA_DIR/gono-backups}"
 
 backup_sqlite() {
   if ! command -v sqlite3 >/dev/null 2>&1; then
@@ -18,7 +18,7 @@ backup_sqlite() {
   mkdir -p "$BACKUP_DIR"
 
   TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
-  BACKUP_FILE="$BACKUP_DIR/gono_${TIMESTAMP}.sql"
+  BACKUP_FILE="$BACKUP_DIR/gono-dump-${TIMESTAMP}.sql"
 
   sqlite3 "$DB_PATH" .dump > "$BACKUP_FILE"
 

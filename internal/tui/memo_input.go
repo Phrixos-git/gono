@@ -81,7 +81,7 @@ func (m memoInputModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "ctrl+c", "esc":
 			m.canceled = true
 			return m, tea.Quit
-		case "ctrl+s":
+		case "ctrl+shift+s":
 			return m, tea.Quit
 		}
 	}
@@ -91,6 +91,6 @@ func (m memoInputModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m memoInputModel) View() tea.View {
-	s := "\n\nctrl+s: save / esc: cancel"
+	s := "\n\nctrl+shift+s: save / esc: cancel"
 	return tea.NewView(m.textarea.View() + s)
 }

@@ -42,10 +42,12 @@ func main() {
 
 func run() error {
 	dbPath := filepath.Join(g_dir, "gono.db")
+
 	repository, err := store.NewSQLiteRepository(dbPath)
 	if err != nil {
 		return fmt.Errorf("open repository: %w", err)
 	}
+
 	defer repository.Close()
 
 	service := memo.NewService(repository)
